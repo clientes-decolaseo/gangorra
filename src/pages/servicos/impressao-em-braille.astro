@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  SITE_URL,
+} from '../../lib/seo';
+import { NAP, buildWhatsAppUrl } from '../../lib/nap';
+import ProofStrip from '../../components/sections/ProofStrip.astro';
+
+const slug = 'impressao-em-braille';
+const pagePath = `/servicos/${slug}`;
+
+const title = 'Impressão e Transcrição em Braille de Livros e Materiais | Gangorra';
+const description =
+  'Transcrição e impressão em Braille de livros, cardápios, encartes, convites e materiais corporativos, seguindo a grafia Braille. Peça seu orçamento.';
+
+const whatsappUrl = buildWhatsAppUrl(
+  'Olá! Estou no site da Gangorra e gostaria de um orçamento de impressão em Braille.',
+);
+const ctaLabel = 'Pedir orçamento de Braille';
+const ctaAria = `${ctaLabel} (abre em nova janela)`;
+
+const materials = [
+  'Livros, apostilas e materiais didáticos',
+  'Cardápios para restaurantes, hotéis e eventos',
+  'Encartes, folhetos e catálogos',
+  'Convites, cartões e etiquetas',
+  'Manuais, relatórios e materiais corporativos',
+  'Programas de espetáculos e materiais de exposições',
+];
+
+const howItWorks = [
+  'Você envia o arquivo do material',
+  'Fazemos a transcrição e a revisão conforme a grafia Braille',
+  'Imprimimos em papel adequado para leitura tátil',
+  'Entregamos o material pronto para uso',
+];
+
+const faqs = [
+  {
+    question: 'Quanto custa imprimir em Braille?',
+    answer:
+      'O valor depende do número de páginas, da complexidade do conteúdo e da quantidade de cópias. Envie o material e fazemos o orçamento.',
+  },
+  {
+    question: 'Vocês fazem cardápio em Braille?',
+    answer:
+      'Sim. Transcrevemos e imprimimos cardápios para restaurantes, bares, hotéis e eventos.',
+  },
+  {
+    question: 'Posso pedir poucas cópias?',
+    answer: 'Sim. Atendemos desde tiragens pequenas até volumes maiores.',
+  },
+  {
+    question: 'Braille substitui o documento digital acessível?',
+    answer:
+      'Não, eles se completam. Muitas pessoas usam leitor de tela no dia a dia. Por isso também preparamos documentos digitais acessíveis.',
+  },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos' },
+  { name: 'Impressão em Braille', path: pagePath },
+]);
+
+const serviceJsonLd = buildServiceJsonLd({
+  slug,
+  name: 'Impressão em Braille',
+  description,
+  pageUrl: `${SITE_URL}${pagePath}`,
+});
+
+const faqJsonLd = buildFaqJsonLd(faqs);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={pagePath}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <section class="gradient-hero py-12 md:py-16" aria-labelledby="servico-title">
+    <div class="container-page">
+      <nav class="text-sm text-ink-soft" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1">
+          <li><a href="/" class="hover:text-primary">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/servicos" class="hover:text-primary">Serviços</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink" aria-current="page">Impressão em Braille</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-6">Serviço</p>
+      <h1 id="servico-title" class="mt-3 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
+        Impressão em Braille
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+        Para muitas pessoas cegas, ler com as próprias mãos é sinônimo de autonomia. A Gangorra Audiodescrição faz transcrição e impressão em Braille de livros, encartes e materiais corporativos, para que o seu conteúdo seja lido com independência e qualidade.
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ProofStrip />
+
+  <section class="py-14 md:py-20" aria-labelledby="o-que-e-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="o-que-e-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que é transcrição em Braille?
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        É a adaptação de um texto para o Sistema Braille, a escrita em relevo lida pelo tato. Não basta trocar letras por pontos. A transcrição segue as normas da grafia Braille para a língua portuguesa e adapta a organização do conteúdo, como títulos, tabelas e listas, para que a leitura tátil seja clara.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="materiais-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="materiais-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Materiais que transcrevemos e imprimimos em Braille
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          materials.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="como-funciona-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="como-funciona-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Como funciona
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          howItWorks.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="por-que-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="por-que-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Por que oferecer materiais em Braille
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        Materiais em Braille mostram que a sua empresa, evento ou instituição pensou em todas as pessoas. Eles atendem à Lei Brasileira de Inclusão, valorizam a sua marca e garantem que pessoas cegas acessem a informação com privacidade e independência.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft md:text-base">
+        Veja também nosso serviço de <a href="/servicos/documentos-acessiveis" class="font-semibold text-primary underline underline-offset-2">documentos acessíveis</a>.
+      </p>
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Perguntas frequentes sobre impressão em Braille
+      </h2>
+      <div class="mt-8 flex flex-col gap-3">
+        {
+          faqs.map((faq) => (
+            <details class="card-elevated group">
+              <summary class="cursor-pointer list-none p-5 marker:content-none [&::-webkit-details-marker]:hidden">
+                <h3 class="flex items-center justify-between gap-4 text-base font-semibold text-ink">
+                  {faq.question}
+                  <svg
+                    class="shrink-0 text-primary transition-transform group-open:rotate-180"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </h3>
+              </summary>
+              <div class="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-soft">
+                {faq.answer}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
+    <div class="container-page">
+      <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
+        <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
+          Seu material ao alcance das mãos
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm opacity-90 md:text-base">
+          Envie o seu arquivo e receba uma proposta de transcrição e impressão em Braille, sem compromisso.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+          aria-label="Entrar em contato (abre em nova janela)"
+        >
+          Entrar em contato
+        </a>
+        <p class="mt-6 text-sm opacity-90">
+          WhatsApp: {NAP.phoneDisplay}
+        </p>
+        <p class="mt-1 text-sm opacity-90">
+          Gangorra Audiodescrição – SP – Atendimento em todo o Brasil
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
