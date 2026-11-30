@@ -8,6 +8,7 @@ const SERVICE_PAGES: Record<string, string> = {
   'locacao-equipamentos': '/servicos/locacao-equipamentos-audiodescricao',
   'acessibilidade-cultural': '/servicos/acessibilidade-cultural',
   'inclusao-comunicacional': '/servicos/inclusao-comunicacional',
+  validacao: '/servicos/validacao-de-acessibilidade',
 };
 
 export function servicePageHref(slug: string): string {
@@ -24,5 +25,6 @@ export const SERVICE_NAV = [
   { href: SERVICE_PAGES['documentos-acessiveis'], label: 'Documentos acessíveis' },
   { href: SERVICE_PAGES.braille, label: 'Impressão em Braille' },
   { href: SERVICE_PAGES.audiobooks, label: 'Audiobook' },
+  { href: SERVICE_PAGES.validacao, label: 'Validação de acessibilidade' },
   { href: SERVICE_PAGES['inclusao-comunicacional'], label: 'Inclusão comunicacional' },
 ] as const;
