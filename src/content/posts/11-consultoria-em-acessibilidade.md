@@ -24,3 +24,5 @@ Uma consultoria completa cobre múltiplos pontos de contato: acessibilidade de s
 De nada adianta corrigir um site hoje se a equipe de conteúdo, design e desenvolvimento não sabe mantê-lo acessível amanhã. O componente de capacitação é o que transforma acessibilidade de um projeto pontual em uma prática permanente — e é também o que garante retorno sobre o investimento a longo prazo, evitando que os mesmos problemas voltem a aparecer a cada novo lançamento.
 
 Sua organização está pronta para tratar acessibilidade como estratégia, não como correção? [Fale com a Gangorra sobre consultoria](/contato).
+
+Se o seu projeto envolve edital ou captação de recursos, conheça nossa página de [consultoria em acessibilidade](/servicos/consultoria-em-acessibilidade) e peça uma proposta sob medida.

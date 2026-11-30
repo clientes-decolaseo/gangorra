@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  SITE_URL,
+} from '../../lib/seo';
+import { NAP, buildWhatsAppUrl } from '../../lib/nap';
+import ProofStrip from '../../components/sections/ProofStrip.astro';
+
+const slug = 'consultoria-em-acessibilidade';
+const pagePath = `/servicos/${slug}`;
+
+const title = 'Consultoria em Acessibilidade para Projetos e Empresas | Gangorra';
+const description =
+  'Consultoria em acessibilidade com análise estratégica, plano para editais, mentoria e formação de equipes. Seu projeto acessível desde a concepção.';
+
+const whatsappUrl = buildWhatsAppUrl(
+  'Olá! Estou no site da Gangorra e gostaria de uma consultoria em acessibilidade para o meu projeto.',
+);
+const ctaLabel = 'Quero uma consultoria';
+const ctaAria = `${ctaLabel} (abre em nova janela)`;
+
+const howItWorks = [
+  {
+    title: 'Diagnóstico',
+    text: 'entendemos o seu projeto, o público e as exigências que ele precisa cumprir.',
+  },
+  {
+    title: 'Plano de acessibilidade',
+    text: 'indicamos os recursos adequados, como audiodescrição, Libras, legendas, Braille e documentos acessíveis.',
+  },
+  {
+    title: 'Orçamento realista',
+    text: 'ajudamos a prever os custos de acessibilidade desde a proposta.',
+  },
+  {
+    title: 'Mentoria e formação',
+    text: 'capacitamos a sua equipe para manter a acessibilidade no dia a dia.',
+  },
+  {
+    title: 'Acompanhamento',
+    text: 'apoiamos a execução até a entrega final.',
+  },
+];
+
+const audience = [
+  'Produtores culturais e proponentes de editais',
+  'Produtoras audiovisuais, companhias de teatro e dança',
+  'Museus, centros culturais e festivais',
+  'Empresas, áreas de RH e diversidade',
+  'Órgãos públicos, escolas e universidades',
+];
+
+const whyGangorra = [
+  {
+    title: 'Visão completa',
+    text: 'conhecemos todos os recursos de acessibilidade comunicacional.',
+  },
+  {
+    title: 'Planejamento desde a concepção',
+    text: 'evita retrabalho e gastos extras.',
+  },
+  {
+    title: 'Orientação baseada na Lei Brasileira de Inclusão',
+    text: '(Lei 13.146/2015).',
+  },
+  {
+    title: 'Atendimento próximo',
+    text: 'do primeiro contato à entrega.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Quando devo contratar uma consultoria em acessibilidade?',
+    answer:
+      'O ideal é no início do projeto, ainda na fase de planejamento ou de escrita do edital. Assim os recursos entram no orçamento e no cronograma sem sustos.',
+  },
+  {
+    question: 'A consultoria ajuda a cumprir a lei?',
+    answer:
+      'Sim. Orientamos o seu projeto com base na Lei Brasileira de Inclusão e nas exigências específicas de cada edital ou setor.',
+  },
+  {
+    question: 'Vocês fazem treinamento de equipes?',
+    answer:
+      'Sim. Oferecemos mentoria e formação para que a sua equipe entenda a acessibilidade e saiba aplicá-la nos próximos projetos.',
+  },
+  {
+    question: 'Quanto custa uma consultoria em acessibilidade?',
+    answer:
+      'O valor depende do tamanho do projeto e do nível de acompanhamento. Conte o que você precisa e enviamos uma proposta sob medida.',
+  },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos' },
+  { name: 'Consultoria em acessibilidade', path: pagePath },
+]);
+
+const serviceJsonLd = buildServiceJsonLd({
+  slug,
+  name: 'Consultoria em acessibilidade',
+  description,
+  pageUrl: `${SITE_URL}${pagePath}`,
+});
+
+const faqJsonLd = buildFaqJsonLd(faqs);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={pagePath}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <section class="gradient-hero py-12 md:py-16" aria-labelledby="servico-title">
+    <div class="container-page">
+      <nav class="text-sm text-ink-soft" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1">
+          <li><a href="/" class="hover:text-primary">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/servicos" class="hover:text-primary">Serviços</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink" aria-current="page">Consultoria em acessibilidade</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-6">Serviço</p>
+      <h1 id="servico-title" class="mt-3 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
+        Consultoria em acessibilidade
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+        Acessibilidade não é um detalhe que se resolve no final. Quando ela entra desde o começo, o projeto fica melhor, mais barato e alcança mais gente. A Gangorra Audiodescrição faz consultoria em acessibilidade com análise estratégica, mentoria e formação de equipes para projetos que já nascem acessíveis.
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ProofStrip />
+
+  <section class="py-14 md:py-20" aria-labelledby="o-que-e-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="o-que-e-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que é consultoria em acessibilidade?
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        É o acompanhamento especializado que identifica barreiras e indica os recursos certos para que pessoas com deficiência tenham acesso pleno ao seu projeto, produto ou serviço. A consultoria orienta decisões de conteúdo, comunicação visual, eventos e materiais, sempre com base na legislação e nas boas práticas.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="como-funciona-title">
+    <div class="container-page">
+      <h2 id="como-funciona-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Como funciona a nossa consultoria
+      </h2>
+      <ol class="mt-8 grid gap-4">
+        {
+          howItWorks.map((step) => (
+            <li class="card-elevated flex gap-4 p-5">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <p class="text-sm leading-relaxed text-ink-soft md:text-base">
+                <strong class="font-semibold text-ink">{step.title}:</strong> {step.text}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="editais-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="editais-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Consultoria de acessibilidade para editais e projetos culturais
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        Editais como Lei Rouanet, Lei Paulo Gustavo, PNAB Aldir Blanc entre outros, pedem medidas de acessibilidade, e projetos audiovisuais com verba pública federal precisam prever audiodescrição, Libras e legendas no orçamento.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="para-quem-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="para-quem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Para quem é a consultoria em acessibilidade
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          audience.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="por-que-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="por-que-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Por que contratar a Gangorra
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          whyGangorra.map((item) => (
+            <li class="text-sm leading-relaxed text-ink-soft md:text-base">
+              <strong class="font-semibold text-ink">{item.title}</strong>
+              {item.text.startsWith('(') ? ' ' : ': '}{item.text}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Perguntas frequentes sobre consultoria em acessibilidade
+      </h2>
+      <div class="mt-8 flex flex-col gap-3">
+        {
+          faqs.map((faq) => (
+            <details class="card-elevated group">
+              <summary class="cursor-pointer list-none p-5 marker:content-none [&::-webkit-details-marker]:hidden">
+                <h3 class="flex items-center justify-between gap-4 text-base font-semibold text-ink">
+                  {faq.question}
+                  <svg
+                    class="shrink-0 text-primary transition-transform group-open:rotate-180"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </h3>
+              </summary>
+              <div class="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-soft">
+                {faq.answer}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="cta-servico-title">
+    <div class="container-page">
+      <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
+        <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
+          Seu projeto pode nascer acessível
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm opacity-90 md:text-base">
+          Conte para a gente o que você está criando. Respondemos rápido e enviamos uma proposta de consultoria pensada para o seu projeto, sem compromisso.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+          aria-label="Entrar em contato (abre em nova janela)"
+        >
+          Entrar em contato
+        </a>
+        <p class="mt-6 text-sm opacity-90">
+          WhatsApp: {NAP.phoneDisplay}
+        </p>
+        <p class="mt-1 text-sm opacity-90">
+          Gangorra Audiodescrição – SP – Atendimento em todo o Brasil
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
