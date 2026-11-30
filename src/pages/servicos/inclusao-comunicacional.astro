@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  SITE_URL,
+} from '../../lib/seo';
+import { NAP, buildWhatsAppUrl } from '../../lib/nap';
+import ProofStrip from '../../components/sections/ProofStrip.astro';
+
+const slug = 'inclusao-comunicacional';
+const pagePath = `/servicos/${slug}`;
+
+const title = 'Inclusão Comunicacional e Comunicação Acessível para Empresas | Gangorra';
+const description =
+  'Estratégias de comunicação institucional acessível em todos os canais: redes sociais, site, vídeos, eventos e comunicação interna.';
+
+const whatsappUrl = buildWhatsAppUrl(
+  'Olá! Estou no site da Gangorra e gostaria de uma proposta de inclusão comunicacional.',
+);
+const ctaLabel = 'Quero uma comunicação inclusiva';
+const ctaAria = `${ctaLabel} (abre em nova janela)`;
+
+const whatWeDo = [
+  'Diagnóstico da comunicação atual e das barreiras existentes',
+  'Descrição de imagens para redes sociais e sites',
+  'Orientação de linguagem simples e de conteúdo inclusivo',
+  'Vídeos com audiodescrição, legendas e Libras',
+  'Documentos e apresentações acessíveis',
+  'Guia de boas práticas e formação da equipe de comunicação',
+];
+
+const audience = [
+  'Empresas com metas de diversidade e inclusão',
+  'Áreas de comunicação, marketing e RH',
+  'Órgãos públicos e instituições',
+  'Universidades e escolas',
+  'ONGs e fundações',
+];
+
+const related = [
+  {
+    href: '/servicos/audiodescricao',
+    title: 'Audiodescrição',
+    text: 'Roteiro e narração para vídeos, eventos e imagens estáticas.',
+  },
+  {
+    href: '/servicos/documentos-acessiveis',
+    title: 'Documentos acessíveis',
+    text: 'PDFs e apresentações preparados para leitores de tela.',
+  },
+  {
+    href: '/servicos/consultoria-em-acessibilidade',
+    title: 'Consultoria em acessibilidade',
+    text: 'Mentoria e formação de equipes para manter a acessibilidade.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Como tornar as redes sociais da minha empresa acessíveis?',
+    answer:
+      'Comece pela descrição das imagens e pelas legendas nos vídeos. Ajudamos a criar um padrão para toda a equipe seguir.',
+  },
+  {
+    question: 'Linguagem simples é a mesma coisa que linguagem infantil?',
+    answer:
+      'Não. Linguagem simples é clara e direta, sem perder o respeito ao leitor. Ela facilita a compreensão para todo mundo.',
+  },
+  {
+    question: 'Vocês treinam a equipe de comunicação?',
+    answer:
+      'Sim. Oferecemos formação e um guia de boas práticas para a equipe aplicar no dia a dia.',
+  },
+  {
+    question: 'A inclusão comunicacional ajuda a cumprir a lei?',
+    answer:
+      'Sim. A Lei Brasileira de Inclusão garante o acesso à informação e à comunicação para pessoas com deficiência.',
+  },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos' },
+  { name: 'Inclusão comunicacional', path: pagePath },
+]);
+
+const serviceJsonLd = buildServiceJsonLd({
+  slug,
+  name: 'Inclusão comunicacional',
+  description,
+  pageUrl: `${SITE_URL}${pagePath}`,
+});
+
+const faqJsonLd = buildFaqJsonLd(faqs);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={pagePath}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <section class="gradient-hero py-12 md:py-16" aria-labelledby="servico-title">
+    <div class="container-page">
+      <nav class="text-sm text-ink-soft" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1">
+          <li><a href="/" class="hover:text-primary">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/servicos" class="hover:text-primary">Serviços</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink" aria-current="page">Inclusão comunicacional</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-6">Serviço</p>
+      <h1 id="servico-title" class="mt-3 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
+        Inclusão comunicacional
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+        Uma comunicação que não alcança todas as pessoas deixa clientes, colaboradores e cidadãos de fora. A Gangorra Audiodescrição cria estratégias de inclusão comunicacional para que a sua instituição se comunique de forma verdadeiramente acessível em todos os canais.
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ProofStrip />
+
+  <section class="py-14 md:py-20" aria-labelledby="o-que-e-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="o-que-e-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que é inclusão comunicacional?
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        É garantir que pessoas com deficiência recebam e compreendam as informações da sua empresa ou instituição. Isso envolve o que você publica, como publica e em quais formatos, para que pessoas cegas, surdas, com deficiência intelectual e outras deficiências tenham acesso igual à informação.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="o-que-fazemos-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="o-que-fazemos-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que fazemos
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          whatWeDo.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="redes-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="redes-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Comunicação acessível nas redes sociais
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        Pequenas mudanças fazem grande diferença. Descrição de imagens, legendas em vídeos, hashtags legíveis e emojis usados com cuidado tornam os seus posts acessíveis para mais pessoas. Orientamos a sua equipe para que isso vire rotina.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="para-quem-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="para-quem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Para quem é
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          audience.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="veja-tambem-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="veja-tambem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Veja também
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          related.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="card-elevated group flex h-full flex-col gap-2 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
+              >
+                <h3 class="text-base font-semibold text-ink group-hover:text-primary">{item.title}</h3>
+                <p class="text-sm leading-relaxed text-ink-soft">{item.text}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Perguntas frequentes sobre inclusão comunicacional
+      </h2>
+      <div class="mt-8 flex flex-col gap-3">
+        {
+          faqs.map((faq) => (
+            <details class="card-elevated group">
+              <summary class="cursor-pointer list-none p-5 marker:content-none [&::-webkit-details-marker]:hidden">
+                <h3 class="flex items-center justify-between gap-4 text-base font-semibold text-ink">
+                  {faq.question}
+                  <svg
+                    class="shrink-0 text-primary transition-transform group-open:rotate-180"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </h3>
+              </summary>
+              <div class="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-soft">
+                {faq.answer}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="cta-servico-title">
+    <div class="container-page">
+      <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
+        <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
+          Uma comunicação que inclui todas as pessoas
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm opacity-90 md:text-base">
+          Fale com a gente e receba uma proposta de inclusão comunicacional para a sua instituição, sem compromisso.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+          aria-label="Entrar em contato (abre em nova janela)"
+        >
+          Entrar em contato
+        </a>
+        <p class="mt-6 text-sm opacity-90">
+          WhatsApp: {NAP.phoneDisplay}
+        </p>
+        <p class="mt-1 text-sm opacity-90">
+          Gangorra Audiodescrição – SP – Atendimento em todo o Brasil
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
