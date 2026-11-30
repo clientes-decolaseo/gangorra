@@ -156,6 +156,18 @@ const jsonLdBlocks = [organizationJsonLd, ...jsonLd];
       ))
     }
 
+    <script is:inline>
+      // Evento de conversão: clique em qualquer link de WhatsApp.
+      document.addEventListener('click', function (event) {
+        var link = event.target instanceof Element ? event.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]') : null;
+        if (!link) return;
+        var params = { link_url: link.href, page_path: location.pathname };
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'whatsapp_click', link_url: params.link_url, page_path: params.page_path });
+        if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', params);
+      });
+    </script>
+
     <script is:inline defer>
       window.addEventListener('load', function () {
         setTimeout(function () {

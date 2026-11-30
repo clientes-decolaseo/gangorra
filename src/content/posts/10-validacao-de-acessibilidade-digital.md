@@ -23,4 +23,4 @@ Ferramentas automáticas de auditoria (como extensões de navegador) detectam bo
 
 Além do risco de exclusão, sites sem validação de acessibilidade estão mais expostos a notificações e ações judiciais no Brasil, onde a acessibilidade digital é obrigação legal para empresas com sede ou representação comercial no país. Validar não é burocracia — é a diferença entre dizer que um produto é acessível e garantir que ele realmente é.
 
-Quer saber se o seu site realmente funciona para todos os usuários? [Conheça o serviço de validação de acessibilidade da Gangorra](/contato).
+Quer saber se o seu site realmente funciona para todos os usuários? [Conheça o serviço de validação de acessibilidade da Gangorra](/servicos/validacao-de-acessibilidade).

@@ -35,9 +35,30 @@ const { data } = entry;
 const pagePath = `/servicos/${data.slug}`;
 const whatsappUrl = buildWhatsAppUrl(data.whatsappMessage);
 
-const otherServices = (await getCollection('servicesDetail'))
-  .filter((item) => item.data.slug !== data.slug)
-  .sort((a, b) => a.data.shortTitle.localeCompare(b.data.shortTitle, 'pt-BR'));
+const otherServices = [
+  ...(await getCollection('servicesDetail'))
+    .filter((item) => item.data.slug !== data.slug)
+    .map((item) => ({
+      href: `/servicos/${item.data.slug}`,
+      title: item.data.shortTitle,
+      text: item.data.lede,
+    })),
+  {
+    href: '/servicos/audiodescricao',
+    title: 'Audiodescrição',
+    text: 'Roteiro e narração para teatro, cinema, eventos, publicidade e imagens.',
+  },
+  {
+    href: '/servicos/acessibilidade-cultural',
+    title: 'Acessibilidade cultural',
+    text: 'Projetos de acessibilidade para teatro, música, exposições e festivais.',
+  },
+  {
+    href: '/servicos/consultoria-em-acessibilidade',
+    title: 'Consultoria em acessibilidade',
+    text: 'Plano de acessibilidade, orçamento e mentoria para a sua equipe.',
+  },
+];
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: 'Início', path: '/' },
@@ -230,13 +251,13 @@ const faqJsonLd = buildFaqJsonLd(data.faqs);
           otherServices.map((other) => (
             <li>
               <a
-                href={`/servicos/${other.data.slug}`}
+                href={other.href}
                 class="card-elevated group flex h-full flex-col gap-3 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
               >
                 <h3 class="text-base font-semibold text-ink group-hover:text-primary">
-                  {other.data.shortTitle}
+                  {other.title}
                 </h3>
-                <p class="text-sm leading-relaxed text-ink-soft">{other.data.lede}</p>
+                <p class="text-sm leading-relaxed text-ink-soft">{other.text}</p>
               </a>
             </li>
           ))

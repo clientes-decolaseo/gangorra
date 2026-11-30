@@ -1,0 +1,364 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  SITE_URL,
+} from '../../lib/seo';
+import { NAP, buildWhatsAppUrl } from '../../lib/nap';
+import ProofStrip from '../../components/sections/ProofStrip.astro';
+
+const slug = 'audiodescricao';
+const pagePath = `/servicos/${slug}`;
+
+const title = 'Audiodescrição para Teatro, Cinema e Eventos | Gangorra';
+const description =
+  'Roteiro e narração de audiodescrição para teatro, cinema, eventos, publicidade, livros didáticos, audiobooks e imagens. Com consultoria. Peça orçamento.';
+
+const whatsappUrl = buildWhatsAppUrl(
+  'Olá! Estou no site da Gangorra e gostaria de audiodescrição para o meu projeto.',
+);
+const ctaLabel = 'Quero audiodescrição no meu projeto';
+const ctaAria = `${ctaLabel} (abre em nova janela)`;
+
+const howItWorks = [
+  'Análise da obra e estudo do contexto',
+  'Roteiro de audiodescrição escrito por audiodescritores',
+  'Revisão com consultoria feita por profissional PCDV (pessoa com deficiência visual) especialista em audiodescrição, para garantir clareza e precisão',
+  'Narração profissional e mixagem, no caso da audiodescrição gravada',
+  'Entrega pronta para exibição, streaming, festival ou edital',
+];
+
+const applications: { text: string; href?: string; linkText?: string }[] = [
+  { text: 'Cinema: filmes, séries, curtas, documentários e videoclipes' },
+  {
+    text: 'Teatro, dança e espetáculos, com audiodescrição ao vivo',
+    href: '/servicos/audiodescricao-teatro',
+    linkText: 'Teatro, dança e espetáculos',
+  },
+  {
+    text: 'Eventos, congressos e cerimônias',
+    href: '/servicos/audiodescricao-eventos',
+    linkText: 'Eventos, congressos e cerimônias',
+  },
+  { text: 'Publicidade e vídeos institucionais' },
+  { text: 'Livros didáticos, audiobooks e imagens estáticas' },
+];
+
+const whyGangorra = [
+  'Roteiro e consultoria em todos os projetos',
+  'Respeito à linguagem e à intenção artística da obra',
+  'Experiência em cultura, audiovisual, educação e publicidade',
+  'Atendimento próximo, do orçamento à entrega',
+];
+
+const related = [
+  {
+    href: '/servicos/audiodescricao-teatro',
+    title: 'Audiodescrição para teatro',
+    text: 'Roteiro, narração ao vivo e cabine para peças, musicais e espetáculos.',
+  },
+  {
+    href: '/servicos/audiodescricao-eventos',
+    title: 'Audiodescrição para eventos',
+    text: 'Audiodescrição ao vivo para congressos, shows e cerimônias.',
+  },
+  {
+    href: '/servicos/locacao-equipamentos-audiodescricao',
+    title: 'Locação de equipamentos',
+    text: 'Transmissores, receptores e fones para audiodescrição ao vivo.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Quanto custa uma audiodescrição?',
+    answer:
+      'O valor depende do tipo de obra, da duração, do formato e do prazo. Envie os detalhes do seu projeto e preparamos um orçamento sob medida.',
+  },
+  {
+    question: 'Quanto tempo leva para fazer a audiodescrição de um filme?',
+    answer:
+      'Depende da duração e da complexidade da obra. O ideal é nos procurar assim que o projeto for aprovado, para planejar com tranquilidade.',
+  },
+  {
+    question: 'Quem faz a audiodescrição?',
+    answer:
+      'Audiodescritores roteiristas escrevem o roteiro, que passa por revisão com consultoria. Depois vem a narração, no caso da audiodescrição gravada.',
+  },
+  {
+    question: 'Vocês fazem audiodescrição de imagens para redes sociais e livros?',
+    answer:
+      'Sim. Descrevemos imagens estáticas para livros, materiais didáticos, sites e redes sociais.',
+  },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos' },
+  { name: 'Audiodescrição', path: pagePath },
+]);
+
+const serviceJsonLd = buildServiceJsonLd({
+  slug,
+  name: 'Audiodescrição',
+  description,
+  pageUrl: `${SITE_URL}${pagePath}`,
+});
+
+const faqJsonLd = buildFaqJsonLd(faqs);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={pagePath}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <section class="gradient-hero py-12 md:py-16" aria-labelledby="servico-title">
+    <div class="container-page">
+      <nav class="text-sm text-ink-soft" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1">
+          <li><a href="/" class="hover:text-primary">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/servicos" class="hover:text-primary">Serviços</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink" aria-current="page">Audiodescrição</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-6">Serviço</p>
+      <h1 id="servico-title" class="mt-3 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
+        Audiodescrição
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+        Uma imagem pode carregar toda a emoção de uma cena. A audiodescrição garante que essa emoção chegue também a quem não enxerga. A Gangorra Audiodescrição cria roteiros e narração para teatro, cinema, eventos, publicidade, livros didáticos, audiobooks e imagens estáticas, sempre com consultoria e cuidado com a obra.
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ProofStrip />
+
+  <section class="py-14 md:py-20" aria-labelledby="o-que-e-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="o-que-e-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que é audiodescrição?
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        Audiodescrição é a tradução de imagens em palavras. Ela descreve cenários, personagens, expressões, ações e textos que aparecem na tela ou no palco e que não são percebidos apenas pelo som. Beneficia pessoas cegas e com baixa visão, e também pessoas com deficiência intelectual, autismo, dislexia e pessoas idosas.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="como-funciona-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="como-funciona-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Como funciona a audiodescrição
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          howItWorks.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="onde-aplicamos-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="onde-aplicamos-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Onde aplicamos a audiodescrição
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          applications.map((item) => {
+            const parts = item.href && item.linkText ? item.text.split(item.linkText) : null;
+            return (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {parts ? (
+                <>
+                  {parts[0]}
+                  <a href={item.href} class="font-semibold text-primary underline underline-offset-2">{item.linkText}</a>
+                  {parts[1]}
+                </>
+              ) : (
+                item.text
+              )}
+            </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="gravada-ao-vivo-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="gravada-ao-vivo-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Audiodescrição gravada e audiodescrição ao vivo
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        A audiodescrição gravada é inserida no áudio da obra e acompanha filmes, vídeos e audiobooks. A audiodescrição ao vivo, ou simultânea, acontece em tempo real em espetáculos e eventos, e o público ouve por receptores e fones. Fazemos as duas e também alugamos o equipamento para eventos.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="editais-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="editais-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Audiodescrição para editais
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        Projetos audiovisuais com verba pública federal precisam prever audiodescrição, Libras e legendas no orçamento, e editais culturais costumam exigir recursos de acessibilidade. Entregamos a audiodescrição de acordo com as exigências do seu edital.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="por-que-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="por-que-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Por que escolher a Gangorra
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          whyGangorra.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="veja-tambem-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="veja-tambem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Veja também
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          related.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="card-elevated group flex h-full flex-col gap-2 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
+              >
+                <h3 class="text-base font-semibold text-ink group-hover:text-primary">{item.title}</h3>
+                <p class="text-sm leading-relaxed text-ink-soft">{item.text}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Perguntas frequentes sobre audiodescrição
+      </h2>
+      <div class="mt-8 flex flex-col gap-3">
+        {
+          faqs.map((faq) => (
+            <details class="card-elevated group">
+              <summary class="cursor-pointer list-none p-5 marker:content-none [&::-webkit-details-marker]:hidden">
+                <h3 class="flex items-center justify-between gap-4 text-base font-semibold text-ink">
+                  {faq.question}
+                  <svg
+                    class="shrink-0 text-primary transition-transform group-open:rotate-180"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </h3>
+              </summary>
+              <div class="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-soft">
+                {faq.answer}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
+    <div class="container-page">
+      <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
+        <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
+          Vamos levar a sua obra a todas as pessoas?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm opacity-90 md:text-base">
+          Conte para a gente sobre o seu projeto. Respondemos rápido e enviamos uma proposta de audiodescrição sob medida, sem compromisso.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+          aria-label="Entrar em contato (abre em nova janela)"
+        >
+          Entrar em contato
+        </a>
+        <p class="mt-6 text-sm opacity-90">
+          WhatsApp: {NAP.phoneDisplay}
+        </p>
+        <p class="mt-1 text-sm opacity-90">
+          Gangorra Audiodescrição – SP – Atendimento em todo o Brasil
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

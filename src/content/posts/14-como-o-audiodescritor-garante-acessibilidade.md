@@ -27,4 +27,4 @@ Em teatro e eventos, o audiodescritor narra em tempo real, encaixando a descriç
 
 Contratar audiodescrição não é só "colocar um narrador" — é colocar um profissional que responde tecnicamente pela qualidade do que está sendo entregue ao público com deficiência visual. É essa responsabilidade, e não apenas a presença do recurso, que garante acessibilidade de verdade.
 
-Precisa de um audiodescritor profissional para o seu projeto? [Fale com a Gangorra](/contato).
+Precisa de um audiodescritor profissional para o seu projeto? Conheça a [audiodescrição da Gangorra](/servicos/audiodescricao) ou [fale com a equipe](/contato).

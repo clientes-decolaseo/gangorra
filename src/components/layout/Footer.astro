@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { NAP } from '../../lib/nap';
+import { SERVICE_NAV } from '../../lib/service-links';
 
 // TODO: substituir por logo-gangorra.png definitivo quando o asset final estiver disponível
 import logo from '../../assets/logo-gangorra.png';
@@ -18,7 +19,7 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-border bg-surface-muted">
   <div class="container-page py-12 md:py-16">
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr_1.3fr]">
       <div class="flex flex-col gap-6">
         <a href="/" class="inline-block w-fit shrink-0 self-start" aria-label="Gangorra Audiodescrição — página inicial">
           <Image
@@ -48,6 +49,26 @@ const year = new Date().getFullYear();
                 <a
                   href={item.href}
                   class="block py-2.5 text-sm text-ink-soft transition-colors hover:text-primary"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Serviços">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-widest text-ink">
+          Serviços
+        </h2>
+        <ul class="flex flex-col">
+          {
+            SERVICE_NAV.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="block py-2 text-sm text-ink-soft transition-colors hover:text-primary"
                 >
                   {item.label}
                 </a>
@@ -92,7 +113,7 @@ const year = new Date().getFullYear();
               <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
               <rect x="2" y="4" width="20" height="16" rx="2" />
             </svg>
-            <span>{NAP.email}</span>
+            <span class="min-w-0 break-words">{NAP.email}</span>
           </a>
         </address>
       </div>

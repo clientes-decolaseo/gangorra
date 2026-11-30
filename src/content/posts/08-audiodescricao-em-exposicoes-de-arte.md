@@ -23,4 +23,4 @@ A audiodescrição pode ser entregue de várias formas: guias de áudio individu
 
 Exposições com audiodescrição não atendem apenas pessoas com deficiência visual — beneficiam também quem tem baixa visão, dificuldade de leitura ou simplesmente prefere uma camada extra de contexto sobre a obra. Investir nesse recurso amplia o público de qualquer instituição cultural, ao mesmo tempo em que cumpre um compromisso básico: o de que arte e cultura pertencem a todos, não a quem enxerga.
 
-Sua instituição está planejando uma exposição acessível? [Fale com a Gangorra sobre acessibilidade cultural](/contato).
+Sua instituição está planejando uma exposição acessível? [Fale com a Gangorra sobre acessibilidade cultural](/servicos/acessibilidade-cultural). Para os materiais da mostra, veja também a [impressão em Braille](/servicos/impressao-em-braille).

@@ -6,6 +6,7 @@ import {
   buildServicesListJsonLd,
 } from '../../lib/seo';
 import { WHATSAPP_DEFAULT_URL } from '../../lib/nap';
+import { servicePageHref } from '../../lib/service-links';
 import ProofStrip from '../../components/sections/ProofStrip.astro';
 
 const services = (await getCollection('services')).sort(
@@ -56,7 +57,9 @@ const servicesListJsonLd = buildServicesListJsonLd(
           services.map((service) => (
             <li>
               <article class="card-elevated flex h-full flex-col gap-4 p-5">
-                <h3 class="text-lg font-semibold text-ink">{service.data.title}</h3>
+                <h3 class="text-lg font-semibold text-ink">
+                  <a href={servicePageHref(service.data.slug)} class="hover:text-primary">{service.data.title}</a>
+                </h3>
                 <p class="flex-1 text-sm leading-relaxed text-ink-soft">
                   {service.data.summary}
                 </p>
@@ -84,20 +87,6 @@ const servicesListJsonLd = buildServicesListJsonLd(
         Páginas detalhadas
       </h2>
       <ul class="mt-8 grid gap-4 md:grid-cols-2">
-        <li>
-          <a
-            href="/servicos/consultoria-em-acessibilidade"
-            class="card-elevated group flex h-full flex-col gap-3 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
-          >
-            <h3 class="text-lg font-semibold text-ink group-hover:text-primary">
-              Consultoria em acessibilidade
-            </h3>
-            <p class="text-sm leading-relaxed text-ink-soft">
-              Análise estratégica, plano para editais, mentoria e formação de equipes para projetos acessíveis desde a concepção.
-            </p>
-            <span class="text-sm font-semibold text-primary">Ver detalhes →</span>
-          </a>
-        </li>
         {
           serviceDetails.map((detail) => (
             <li>

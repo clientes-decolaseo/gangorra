@@ -31,4 +31,4 @@ Roteiro de audiodescrição profissional passa por consultoria de pessoa com def
 
 Um uso responsável e crescente é usar IA para gerar um primeiro rascunho — uma lista bruta de elementos visuais — que depois passa pelo processo normal de edição, consultoria e narração humana. Isso pode ganhar tempo sem comprometer a qualidade final, desde que nenhuma etapa de revisão seja pulada.
 
-Precisa de audiodescrição com qualidade e responsabilidade garantidas? [Fale com a Gangorra](/contato) — todo roteiro passa por consultoria humana antes da entrega.
+Precisa de audiodescrição com qualidade e responsabilidade garantidas? Conheça a [audiodescrição da Gangorra](/servicos/audiodescricao) e [fale com a equipe](/contato) — todo roteiro passa por consultoria humana antes da entrega.

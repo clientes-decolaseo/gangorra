@@ -87,4 +87,4 @@ Procure um profissional quando o conteúdo tiver:
 - **Espetáculos:** cenas, figurinos e movimentação. Veja a [audiodescrição para teatro](/servicos/audiodescricao-teatro).
 - **Vídeos institucionais e publicitários:** imagens, textos na tela e ações que não aparecem na fala.
 
-A Gangorra produz audiodescrição para teatro, eventos e conteúdo digital. [Fale com a equipe](/contato) e conte o que você precisa.
+A Gangorra produz [audiodescrição](/servicos/audiodescricao) para teatro, eventos e conteúdo digital. [Fale com a equipe](/contato) e conte o que você precisa.
