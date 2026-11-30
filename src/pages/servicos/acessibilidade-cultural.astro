@@ -1,0 +1,334 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  SITE_URL,
+} from '../../lib/seo';
+import { NAP, buildWhatsAppUrl } from '../../lib/nap';
+import ProofStrip from '../../components/sections/ProofStrip.astro';
+
+const slug = 'acessibilidade-cultural';
+const pagePath = `/servicos/${slug}`;
+
+const title = 'Acessibilidade Cultural para Projetos e Editais | Gangorra';
+const description =
+  'Acessibilidade cultural para teatro, dança, música, exposições e festivais: plano para editais, audiodescrição, Libras e Braille. Peça orçamento.';
+
+const whatsappUrl = buildWhatsAppUrl(
+  'Olá! Estou no site da Gangorra e gostaria de tornar o meu projeto cultural acessível.',
+);
+const ctaLabel = 'Tornar meu projeto cultural acessível';
+const ctaAria = `${ctaLabel} (abre em nova janela)`;
+
+const included = [
+  'Plano de acessibilidade para o projeto ou edital',
+  'Audiodescrição ao vivo e gravada',
+  'Locação de equipamentos de audiodescrição',
+  'Programas e materiais em Braille e em formato digital acessível',
+  'Comunicação acessível nas redes sociais e na divulgação',
+  'Consultoria para a equipe de produção',
+];
+
+const audience = [
+  'Companhias de teatro, dança e circo',
+  'Músicos, bandas e produtoras de shows',
+  'Festivais e mostras',
+  'Museus, galerias e centros culturais',
+  'Produtores culturais e proponentes de editais',
+];
+
+const whyGangorra = [
+  'Acessibilidade integral, com vários recursos em uma só equipe',
+  'Experiência em artes cênicas, música e exposições',
+  'Respeito à linguagem artística de cada obra',
+  'Apoio do edital à execução',
+];
+
+const related = [
+  {
+    href: '/servicos/consultoria-em-acessibilidade',
+    title: 'Consultoria em acessibilidade',
+    text: 'Plano de acessibilidade, orçamento e mentoria para a sua equipe.',
+  },
+  {
+    href: '/servicos/audiodescricao',
+    title: 'Audiodescrição',
+    text: 'Roteiro e narração para teatro, cinema, eventos e mais.',
+  },
+  {
+    href: '/servicos/impressao-em-braille',
+    title: 'Impressão em Braille',
+    text: 'Programas, cardápios e materiais de exposição em Braille.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Meu edital exige acessibilidade. Por onde começo?',
+    answer:
+      'Pelo plano de acessibilidade. Ajudamos a definir os recursos, o orçamento e o cronograma.',
+  },
+  {
+    question: 'Quais recursos de acessibilidade são mais pedidos em editais?',
+    answer:
+      'Os mais comuns são audiodescrição, Libras e legendas, mas cada projeto pede uma combinação. Indicamos o que faz sentido para o seu.',
+  },
+  {
+    question: 'Vocês atendem festivais com várias atrações?',
+    answer: 'Sim. Planejamos a acessibilidade para toda a programação.',
+  },
+  {
+    question: 'Quanto custa a acessibilidade de um espetáculo?',
+    answer:
+      'Depende dos recursos, da duração e do número de sessões. Envie os detalhes e preparamos o orçamento.',
+  },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos' },
+  { name: 'Acessibilidade cultural', path: pagePath },
+]);
+
+const serviceJsonLd = buildServiceJsonLd({
+  slug,
+  name: 'Acessibilidade cultural',
+  description,
+  pageUrl: `${SITE_URL}${pagePath}`,
+});
+
+const faqJsonLd = buildFaqJsonLd(faqs);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={pagePath}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <section class="gradient-hero py-12 md:py-16" aria-labelledby="servico-title">
+    <div class="container-page">
+      <nav class="text-sm text-ink-soft" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1">
+          <li><a href="/" class="hover:text-primary">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/servicos" class="hover:text-primary">Serviços</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink" aria-current="page">Acessibilidade cultural</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-6">Serviço</p>
+      <h1 id="servico-title" class="mt-3 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
+        Acessibilidade cultural
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+        Cultura é direito de todas as pessoas. A Gangorra Audiodescrição cria projetos de acessibilidade cultural para teatro, dança, música, exposições e festivais, com acessibilidade integral, do planejamento ao dia da apresentação.
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ProofStrip />
+
+  <section class="py-14 md:py-20" aria-labelledby="o-que-e-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="o-que-e-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que é acessibilidade cultural?
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        É o conjunto de medidas que eliminam barreiras e garantem que pessoas com deficiência participem da vida cultural, como público, artistas e equipe. Inclui recursos como audiodescrição, Libras, legendas, materiais em Braille, recursos táteis e comunicação acessível.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="pode-incluir-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="pode-incluir-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        O que um projeto de acessibilidade cultural pode incluir
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          included.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="editais-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="editais-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Acessibilidade em editais culturais
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft md:text-base">
+        Editais como Lei Rouanet, Lei Paulo Gustavo e PNAB Aldir Blanc pedem medidas de acessibilidade. Ajudamos você a montar o plano, prever os custos e executar tudo conforme o que foi aprovado.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="para-quem-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="para-quem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Para quem é
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          audience.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="por-que-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="por-que-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Por que contar com a Gangorra
+      </h2>
+      <ul class="mt-6 grid gap-3">
+        {
+          whyGangorra.map((item) => (
+            <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
+              <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-opacity"
+          aria-label={ctaAria}
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="veja-tambem-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="veja-tambem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Veja também
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          related.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="card-elevated group flex h-full flex-col gap-2 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
+              >
+                <h3 class="text-base font-semibold text-ink group-hover:text-primary">{item.title}</h3>
+                <p class="text-sm leading-relaxed text-ink-soft">{item.text}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-14 md:py-20" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+        Perguntas frequentes sobre acessibilidade cultural
+      </h2>
+      <div class="mt-8 flex flex-col gap-3">
+        {
+          faqs.map((faq) => (
+            <details class="card-elevated group">
+              <summary class="cursor-pointer list-none p-5 marker:content-none [&::-webkit-details-marker]:hidden">
+                <h3 class="flex items-center justify-between gap-4 text-base font-semibold text-ink">
+                  {faq.question}
+                  <svg
+                    class="shrink-0 text-primary transition-transform group-open:rotate-180"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </h3>
+              </summary>
+              <div class="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-ink-soft">
+                {faq.answer}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
+    <div class="container-page">
+      <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
+        <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
+          Sua arte para todos os públicos
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm opacity-90 md:text-base">
+          Conte para a gente sobre o seu projeto cultural e receba uma proposta de acessibilidade completa, sem compromisso.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+          aria-label="Entrar em contato (abre em nova janela)"
+        >
+          Entrar em contato
+        </a>
+        <p class="mt-6 text-sm opacity-90">
+          WhatsApp: {NAP.phoneDisplay}
+        </p>
+        <p class="mt-1 text-sm opacity-90">
+          Gangorra Audiodescrição – SP – Atendimento em todo o Brasil
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
