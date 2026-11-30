@@ -8,6 +8,7 @@ import {
 } from '../../lib/seo';
 import { NAP, buildWhatsAppUrl } from '../../lib/nap';
 import ProofStrip from '../../components/sections/ProofStrip.astro';
+import RelatedServices from '../../components/sections/RelatedServices.astro';
 
 const slug = 'consultoria-em-acessibilidade';
 const pagePath = `/servicos/${slug}`;
@@ -70,6 +71,24 @@ const whyGangorra = [
     title: 'Atendimento próximo',
     text: 'do primeiro contato à entrega.',
   },
+];
+
+const related = [
+  {
+    "href": "/servicos/acessibilidade-cultural",
+    "title": "Acessibilidade cultural",
+    "text": "Projetos acessíveis para teatro, música, exposições e festivais."
+  },
+  {
+    "href": "/servicos/validacao-de-acessibilidade",
+    "title": "Validação de acessibilidade",
+    "text": "Testes com usuários reais para sites, aplicativos e materiais."
+  },
+  {
+    "href": "/servicos/inclusao-comunicacional",
+    "title": "Inclusão comunicacional",
+    "text": "Comunicação acessível em redes sociais, site e vídeos."
+  }
 ];
 
 const faqs = [
@@ -250,7 +269,9 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="faq-title">
+  <RelatedServices items={related} muted />
+
+  <section class="py-14 md:py-20" aria-labelledby="faq-title">
     <div class="container-page max-w-3xl">
       <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
         Perguntas frequentes sobre consultoria em acessibilidade
@@ -288,7 +309,7 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="py-14 md:py-20" aria-labelledby="cta-servico-title">
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
     <div class="container-page">
       <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
         <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">

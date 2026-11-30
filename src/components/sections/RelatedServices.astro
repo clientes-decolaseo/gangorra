@@ -1,0 +1,40 @@
+---
+interface Item {
+  href: string;
+  title: string;
+  text: string;
+}
+
+interface Props {
+  items: Item[];
+  muted?: boolean;
+}
+
+const { items, muted = false } = Astro.props;
+---
+
+<section
+  class:list={['py-14 md:py-20', muted && 'border-t border-border bg-surface-muted']}
+  aria-labelledby="veja-tambem-title"
+>
+  <div class="container-page max-w-3xl">
+    <h2 id="veja-tambem-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
+      Veja também
+    </h2>
+    <ul class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="card-elevated group flex h-full flex-col gap-2 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
+            >
+              <h3 class="text-base font-semibold text-ink group-hover:text-primary">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-ink-soft">{item.text}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

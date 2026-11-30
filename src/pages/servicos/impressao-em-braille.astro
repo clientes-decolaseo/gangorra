@@ -8,6 +8,7 @@ import {
 } from '../../lib/seo';
 import { NAP, buildWhatsAppUrl } from '../../lib/nap';
 import ProofStrip from '../../components/sections/ProofStrip.astro';
+import RelatedServices from '../../components/sections/RelatedServices.astro';
 
 const slug = 'impressao-em-braille';
 const pagePath = `/servicos/${slug}`;
@@ -36,6 +37,24 @@ const howItWorks = [
   'Fazemos a transcrição e a revisão conforme a grafia Braille',
   'Imprimimos em papel adequado para leitura tátil',
   'Entregamos o material pronto para uso',
+];
+
+const related = [
+  {
+    "href": "/servicos/documentos-acessiveis",
+    "title": "Documentos acessíveis",
+    "text": "PDFs e e-books preparados para leitores de tela."
+  },
+  {
+    "href": "/servicos/producao-de-audiobooks",
+    "title": "Audiobook",
+    "text": "Audiolivros com narração profissional."
+  },
+  {
+    "href": "/servicos/acessibilidade-cultural",
+    "title": "Acessibilidade cultural",
+    "text": "Programas e materiais de exposição acessíveis."
+  }
 ];
 
 const faqs = [
@@ -198,7 +217,9 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="py-14 md:py-20" aria-labelledby="faq-title">
+  <RelatedServices items={related} />
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="faq-title">
     <div class="container-page max-w-3xl">
       <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
         Perguntas frequentes sobre impressão em Braille
@@ -236,7 +257,7 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
+  <section class="py-14 md:py-20" aria-labelledby="cta-servico-title">
     <div class="container-page">
       <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
         <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
