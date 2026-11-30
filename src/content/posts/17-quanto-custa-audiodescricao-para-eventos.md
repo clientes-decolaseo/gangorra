@@ -35,4 +35,4 @@ Além da dupla mínima de roteirista e consultor, eventos de um dia inteiro gera
 
 Para receber um orçamento real (não uma estimativa genérica), tenha em mãos: data e duração do evento, formato (presencial/online/híbrido), número estimado de participantes com deficiência visual, e se você já tem equipamento de transmissão ou precisa do pacote completo.
 
-Quer um orçamento real para o seu evento? [Fale com a Gangorra pelo WhatsApp](/contato) e receba uma cotação personalizada em até 48 horas.
+Quer um orçamento real para o seu evento? Conheça a [audiodescrição para eventos](/servicos/audiodescricao-eventos) e [fale com a Gangorra pelo WhatsApp](/contato) e receba uma cotação personalizada em até 48 horas.

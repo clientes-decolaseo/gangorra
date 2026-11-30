@@ -31,4 +31,4 @@ Uma parte central da profissão, frequentemente esquecida, é a consultoria: o p
 
 A demanda por audiodescrição cresce à medida que a legislação de acessibilidade (LBI, resoluções da ANCINE e Anatel, e a norma ABNT NBR 17225) se torna mais exigida na prática. Produtoras culturais, emissoras, plataformas de streaming, e-commerces e empresas com programas de diversidade estão entre os principais contratantes.
 
-Quer conhecer o trabalho de audiodescrição de perto? [Veja o portfólio de projetos da Gangorra](/portfolio) ou [fale com a nossa equipe](/contato).
+Quer conhecer o trabalho de audiodescrição de perto? [Veja o portfólio de projetos da Gangorra](/portfolio), conheça a [audiodescrição](/servicos/audiodescricao) ou [fale com a nossa equipe](/contato).

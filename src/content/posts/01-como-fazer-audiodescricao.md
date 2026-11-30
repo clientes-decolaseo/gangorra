@@ -87,4 +87,4 @@ Quer descrever a si mesmo em um vídeo, live ou palestra? Isso também é audiod
 
 ## Quer aprender mais ou já tem um projeto que precisa de audiodescrição profissional?
 
-A Gangorra produz audiodescrição para teatro, eventos e conteúdo digital. [Fale com a Gangorra](/contato).
+A Gangorra produz [audiodescrição](/servicos/audiodescricao) para teatro, eventos e conteúdo digital. [Fale com a Gangorra](/contato).

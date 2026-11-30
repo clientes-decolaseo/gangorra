@@ -23,4 +23,4 @@ Três etapas continuam obrigatórias mesmo quando a IA participa do rascunho: a 
 
 Pensar a IA como assistente de rascunho, e não como ferramenta final, é a diferença entre ganhar produtividade de forma responsável e entregar um produto de acessibilidade de qualidade inferior. Na Gangorra, testamos essas ferramentas continuamente, mas todo roteiro que sai daqui passa pelo mesmo processo de revisão humana e consultoria que sempre foi nosso padrão.
 
-Precisa de um roteiro de audiodescrição com qualidade profissional garantida? [Conheça nossos serviços](/servicos).
+Precisa de um roteiro de audiodescrição com qualidade profissional garantida? [Conheça a audiodescrição da Gangorra](/servicos/audiodescricao).

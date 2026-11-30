@@ -27,4 +27,4 @@ A obrigação não se limita a texto e navegação: resoluções da ANCINE e da 
 
 Grande parte das empresas brasileiras já ultrapassou os prazos de adequação previstos na legislação. Isso expõe organizações a notificações, ações judiciais e — cada vez mais — a decisões desfavoráveis em disputas que envolvem exclusão digital. Regularizar a situação exige diagnóstico técnico, correção estruturada e, frequentemente, apoio especializado para garantir que a solução seja definitiva, não paliativa.
 
-Sua empresa está em conformidade com a legislação de acessibilidade digital? [Fale com a Gangorra e avalie sua situação](/contato).
+Sua empresa está em conformidade com a legislação de acessibilidade digital? Conheça a nossa [consultoria em acessibilidade](/servicos/consultoria-em-acessibilidade) e avalie sua situação. Documentos e PDFs também entram na conta: veja os [documentos acessíveis](/servicos/documentos-acessiveis).
