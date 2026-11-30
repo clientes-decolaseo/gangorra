@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { WHATSAPP_DEFAULT_URL } from '../../lib/nap';
+import { SERVICE_NAV } from '../../lib/service-links';
 
 // TODO: substituir por logo-gangorra.png definitivo quando o asset final estiver disponível
 import logo from '../../assets/logo-gangorra.png';
@@ -58,20 +59,38 @@ function isCurrent(href: string): boolean {
 
     <nav class="desktop-nav hidden items-center gap-1 md:flex" aria-label="Navegação principal">
       {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-              isCurrent(item.href)
-                ? 'bg-primary-soft text-primary'
-                : 'text-ink-soft hover:bg-surface-muted hover:text-ink',
-            ]}
-            aria-current={isCurrent(item.href) ? 'page' : undefined}
-          >
-            {item.label}
-          </a>
-        ))
+        navItems.map((item) => {
+          const link = (
+            <a
+              href={item.href}
+              class:list={[
+                'block rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                isCurrent(item.href)
+                  ? 'bg-primary-soft text-primary'
+                  : 'text-ink-soft hover:bg-surface-muted hover:text-ink',
+              ]}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+          return item.href === '/servicos' ? (
+            <div class="submenu-wrap">
+              {link}
+              <ul class="submenu" aria-label="Serviços">
+                {SERVICE_NAV.map((service) => (
+                  <li>
+                    <a href={service.href} class="submenu-link">
+                      {service.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            link
+          );
+        })
       }
     </nav>
 
@@ -92,6 +111,7 @@ function isCurrent(href: string): boolean {
     <div class="container-page flex flex-col gap-1 py-4">
       {
         navItems.map((item) => (
+          <>
           <a
             href={item.href}
             class:list={[
@@ -104,6 +124,21 @@ function isCurrent(href: string): boolean {
           >
             {item.label}
           </a>
+          {item.href === '/servicos' && (
+            <ul class="mb-1 ml-3 flex flex-col border-l border-border pl-3">
+              {SERVICE_NAV.map((service) => (
+                <li>
+                  <a
+                    href={service.href}
+                    class="block rounded-lg px-3 py-2.5 text-sm text-ink-soft transition-colors hover:bg-surface-muted hover:text-ink"
+                  >
+                    {service.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          </>
         ))
       }
       <a
@@ -122,6 +157,46 @@ function isCurrent(href: string): boolean {
 </header>
 
 <style>
+  .submenu-wrap {
+    position: relative;
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 60;
+    display: none;
+    min-width: 17rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .submenu-wrap:hover .submenu,
+  .submenu-wrap:focus-within .submenu {
+    display: block;
+  }
+
+  .submenu-link {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-ink-soft);
+    font-size: 0.875rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .submenu-link:hover,
+  .submenu-link:focus-visible {
+    background-color: var(--color-surface-muted);
+    color: var(--color-ink);
+  }
+
   .site-header {
     position: sticky;
     top: 0;
@@ -150,6 +225,12 @@ function isCurrent(href: string): boolean {
 
   .nav-toggle-label:hover {
     background-color: var(--color-surface-muted);
+  }
+
+  @media (min-width: 768px) {
+    .nav-toggle-label {
+      display: none;
+    }
   }
 
   .icon-close {

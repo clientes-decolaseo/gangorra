@@ -8,6 +8,7 @@ import {
 } from '../../lib/seo';
 import { NAP, buildWhatsAppUrl } from '../../lib/nap';
 import ProofStrip from '../../components/sections/ProofStrip.astro';
+import RelatedServices from '../../components/sections/RelatedServices.astro';
 
 const slug = 'documentos-acessiveis';
 const pagePath = `/servicos/${slug}`;
@@ -37,6 +38,24 @@ const documentTypes = [
   'Materiais didáticos e apostilas',
   'Documentos institucionais, editais e formulários',
   'Catálogos, apresentações e materiais de eventos',
+];
+
+const related = [
+  {
+    "href": "/servicos/impressao-em-braille",
+    "title": "Impressão em Braille",
+    "text": "Livros, cardápios e materiais em Braille."
+  },
+  {
+    "href": "/servicos/validacao-de-acessibilidade",
+    "title": "Validação de acessibilidade",
+    "text": "Testes com usuários reais, leitores de tela e teclado."
+  },
+  {
+    "href": "/servicos/inclusao-comunicacional",
+    "title": "Inclusão comunicacional",
+    "text": "Comunicação acessível em todos os canais."
+  }
 ];
 
 const faqs = [
@@ -197,7 +216,9 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="py-14 md:py-20" aria-labelledby="faq-title">
+  <RelatedServices items={related} />
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="faq-title">
     <div class="container-page max-w-3xl">
       <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
         Perguntas frequentes sobre documentos acessíveis
@@ -235,7 +256,7 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
+  <section class="py-14 md:py-20" aria-labelledby="cta-servico-title">
     <div class="container-page">
       <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
         <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">

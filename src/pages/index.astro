@@ -11,9 +11,7 @@ import TestimonialsSection from '../components/sections/TestimonialsSection.astr
 import CtaSection from '../components/sections/CtaSection.astro';
 
 const allServices = await getCollection('services');
-const featuredServices = allServices
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 6);
+const featuredServices = allServices.sort((a, b) => a.data.order - b.data.order);
 
 const allProjects = await getCollection('projects');
 const featuredProjects = allProjects

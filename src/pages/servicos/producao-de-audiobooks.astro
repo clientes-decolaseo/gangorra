@@ -8,6 +8,7 @@ import {
 } from '../../lib/seo';
 import { NAP, buildWhatsAppUrl } from '../../lib/nap';
 import ProofStrip from '../../components/sections/ProofStrip.astro';
+import RelatedServices from '../../components/sections/RelatedServices.astro';
 
 const slug = 'producao-de-audiobooks';
 const pagePath = `/servicos/${slug}`;
@@ -36,6 +37,24 @@ const audience = [
   'Escolas e produtoras de materiais didáticos',
   'Projetos culturais e editais com contrapartida acessível',
   'Empresas e instituições com conteúdo educativo',
+];
+
+const related = [
+  {
+    "href": "/servicos/audiodescricao",
+    "title": "Audiodescrição",
+    "text": "Roteiro e narração para descrever as imagens dos livros."
+  },
+  {
+    "href": "/servicos/documentos-acessiveis",
+    "title": "Documentos acessíveis",
+    "text": "E-books e materiais didáticos para leitores de tela."
+  },
+  {
+    "href": "/servicos/impressao-em-braille",
+    "title": "Impressão em Braille",
+    "text": "Versão tátil de livros e materiais."
+  }
 ];
 
 const faqs = [
@@ -199,7 +218,9 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="py-14 md:py-20" aria-labelledby="faq-title">
+  <RelatedServices items={related} />
+
+  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="faq-title">
     <div class="container-page max-w-3xl">
       <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink md:text-3xl">
         Perguntas frequentes sobre audiobooks
@@ -237,7 +258,7 @@ const faqJsonLd = buildFaqJsonLd(faqs);
     </div>
   </section>
 
-  <section class="border-t border-border bg-surface-muted py-14 md:py-20" aria-labelledby="cta-servico-title">
+  <section class="py-14 md:py-20" aria-labelledby="cta-servico-title">
     <div class="container-page">
       <div class="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground md:px-12 md:py-14">
         <h2 id="cta-servico-title" class="font-display text-2xl font-semibold md:text-3xl">
