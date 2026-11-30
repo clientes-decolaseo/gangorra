@@ -23,4 +23,4 @@ O problema aparece em contextos que exigem interpretação: uma expressão facia
 
 A audiodescrição profissional não compete diretamente com essas ferramentas — elas resolvem problemas diferentes. A IA é útil para acesso instantâneo e informal a imagens do cotidiano. Já a audiodescrição de um espetáculo, filme, evento ou material institucional exige curadoria, contexto, ritmo e responsabilidade sobre a precisão — algo que hoje só um profissional treinado, com revisão de consultores com deficiência visual, consegue entregar de forma confiável.
 
-Quer entender onde a IA pode (e não pode) apoiar o seu projeto de acessibilidade? [Fale com a Gangorra](/contato).
+Quer entender onde a IA pode (e não pode) apoiar o seu projeto de acessibilidade? Conheça a [audiodescrição profissional da Gangorra](/servicos/audiodescricao) ou [fale com a equipe](/contato).

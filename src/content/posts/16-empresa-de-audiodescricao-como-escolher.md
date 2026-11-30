@@ -35,4 +35,4 @@ Um bom roteiro de audiodescrição leva tempo: análise da obra, escrita, consul
 
 A Gangorra Audiodescrição atua há mais de uma década no mercado, com projetos para instituições como Sesc, Fiesp e FEMSA Coca-Cola, e todo roteiro passa por consultoria de pessoa com deficiência visual antes da entrega. Atendemos desde teatro e eventos ao vivo até conteúdo digital, com equipamento próprio para transmissão ao vivo.
 
-Precisa de uma empresa de audiodescrição para o seu projeto? [Fale com a Gangorra](/contato) e receba um orçamento personalizado.
+Precisa de uma empresa de audiodescrição para o seu projeto? Conheça a [audiodescrição da Gangorra](/servicos/audiodescricao) e [fale com a equipe](/contato) para receber um orçamento personalizado.

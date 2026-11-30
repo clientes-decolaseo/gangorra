@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ServiceIcon from '../ui/ServiceIcon.astro';
+import { servicePageHref } from '../../lib/service-links';
 
 interface Props {
   services: CollectionEntry<'services'>[];
@@ -31,7 +32,7 @@ const { services } = Astro.props;
         services.map((service) => (
           <li>
             <a
-              href="/servicos"
+              href={servicePageHref(service.data.slug)}
               class="card-elevated group flex h-full flex-col gap-3 p-5 transition-shadow hover:shadow-[var(--shadow-glow)]"
             >
               <ServiceIcon slug={service.data.slug} />

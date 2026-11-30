@@ -12,7 +12,7 @@ import ProofStrip from '../../components/sections/ProofStrip.astro';
 const slug = 'audiodescricao';
 const pagePath = `/servicos/${slug}`;
 
-const title = 'Audiodescrição para Teatro, Cinema, Eventos e Publicidade | Gangorra';
+const title = 'Audiodescrição para Teatro, Cinema e Eventos | Gangorra';
 const description =
   'Roteiro e narração de audiodescrição para teatro, cinema, eventos, publicidade, livros didáticos, audiobooks e imagens. Com consultoria. Peça orçamento.';
 
@@ -30,12 +30,20 @@ const howItWorks = [
   'Entrega pronta para exibição, streaming, festival ou edital',
 ];
 
-const applications = [
-  'Cinema: filmes, séries, curtas, documentários e videoclipes',
-  'Teatro, dança e espetáculos, com audiodescrição ao vivo',
-  'Eventos, congressos e cerimônias',
-  'Publicidade e vídeos institucionais',
-  'Livros didáticos, audiobooks e imagens estáticas',
+const applications: { text: string; href?: string; linkText?: string }[] = [
+  { text: 'Cinema: filmes, séries, curtas, documentários e videoclipes' },
+  {
+    text: 'Teatro, dança e espetáculos, com audiodescrição ao vivo',
+    href: '/servicos/audiodescricao-teatro',
+    linkText: 'Teatro, dança e espetáculos',
+  },
+  {
+    text: 'Eventos, congressos e cerimônias',
+    href: '/servicos/audiodescricao-eventos',
+    linkText: 'Eventos, congressos e cerimônias',
+  },
+  { text: 'Publicidade e vídeos institucionais' },
+  { text: 'Livros didáticos, audiobooks e imagens estáticas' },
 ];
 
 const whyGangorra = [
@@ -184,16 +192,27 @@ const faqJsonLd = buildFaqJsonLd(faqs);
       </h2>
       <ul class="mt-6 grid gap-3">
         {
-          applications.map((item) => (
+          applications.map((item) => {
+            const parts = item.href && item.linkText ? item.text.split(item.linkText) : null;
+            return (
             <li class="card-elevated flex gap-3 p-4 text-sm leading-relaxed text-ink-soft md:text-base">
               <span class="mt-0.5 shrink-0 text-primary" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </span>
-              {item}
+              {parts ? (
+                <>
+                  {parts[0]}
+                  <a href={item.href} class="font-semibold text-primary underline underline-offset-2">{item.linkText}</a>
+                  {parts[1]}
+                </>
+              ) : (
+                item.text
+              )}
             </li>
-          ))
+            );
+          })
         }
       </ul>
     </div>

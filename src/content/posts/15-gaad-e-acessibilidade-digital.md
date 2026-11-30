@@ -27,4 +27,4 @@ Acessibilidade em e-commerce cobre também: navegação por teclado no carrinho 
 
 Comemorar o GAAD com uma postagem é bonito, mas o que realmente importa é o e-commerce funcionar de forma acessível nos outros 364 dias do ano. Empresas que tratam isso como projeto contínuo — não como ação pontual de maio — constroem uma base de clientes mais ampla e evitam risco jurídico associado à falta de conformidade digital.
 
-Seu e-commerce está pronto para incluir todos os clientes? [Fale com a Gangorra sobre acessibilidade digital](/contato).
+Seu e-commerce está pronto para incluir todos os clientes? Veja como a [audiodescrição de imagens](/servicos/audiodescricao) e a [inclusão comunicacional](/servicos/inclusao-comunicacional) ajudam a sua loja, ou [fale com a Gangorra](/contato).
