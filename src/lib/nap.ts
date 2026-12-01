@@ -5,8 +5,8 @@ export const NAP = {
   region: "SP",
   postalCode: "08651-040",
   country: "BR",
-  phoneDisplay: "(12) 98102-0340",
-  phoneE164: "+5512981020340",
+  phoneDisplay: "(11) 92766-7179",
+  phoneE164: "+5511927667179",
   email: "contato@gangorraaudiodescricao.com.br",
   instagram: "https://www.instagram.com/gangorra_audiodescricao/",
   googleBusinessProfile:
