@@ -1,13 +1,10 @@
-// Função serverless da Vercel: recebe o formulário de /contato e envia por e-mail (Resend).
+// Função serverless da Vercel: recebe o formulário de /contato, valida e repassa o lead
+// ao Google Apps Script, que grava na planilha de leads e avisa por e-mail
+// (código do script em docs/apps-script-leads.gs).
 //
 // Variáveis de ambiente (Vercel > Settings > Environment Variables):
-//   RESEND_API_KEY  (obrigatória) chave da API do Resend
-//   CONTACT_FROM    (opcional)    remetente verificado no Resend
-//                                 padrão: "Site Gangorra <site@gangorraaudiodescricao.com.br>"
-//   CONTACT_TO      (opcional)    destinatário. padrão: contato@gangorraaudiodescricao.com.br
-
-const DEFAULT_TO = 'contato@gangorraaudiodescricao.com.br';
-const DEFAULT_FROM = 'Site Gangorra <site@gangorraaudiodescricao.com.br>';
+//   LEADS_WEBHOOK_URL    (obrigatória) URL /exec da implantação do Apps Script
+//   LEADS_WEBHOOK_TOKEN  (obrigatória) segredo igual ao TOKEN das propriedades do script
 
 const ALLOWED_HOSTS = new Set([
   'gangorraaudiodescricao.com.br',
@@ -132,6 +129,7 @@ export default async function handler(req, res) {
   const email = oneLine(body.email, 150);
   const telefone = oneLine(body.telefone, 40);
   const empresa = oneLine(body.empresa, 100);
+  const pagina = oneLine(body.pagina, 200);
   const mensagem = String(body.mensagem ?? '').replace(/\u0000/g, '').trim().slice(0, 5000);
 
   const errors = {};
@@ -147,65 +145,39 @@ export default async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('[contato] RESEND_API_KEY não configurada.');
+  const webhookUrl = process.env.LEADS_WEBHOOK_URL;
+  const webhookToken = process.env.LEADS_WEBHOOK_TOKEN;
+  if (!webhookUrl || !webhookToken) {
+    console.error('[contato] LEADS_WEBHOOK_URL ou LEADS_WEBHOOK_TOKEN não configurada.');
     return respond(req, res, 500, {
       ok: false,
       message: 'Envio temporariamente indisponível. Fale conosco pelo WhatsApp.',
     });
   }
 
-  const text = [
-    `Nome: ${nome}`,
-    `E-mail: ${email}`,
-    `Telefone: ${telefone}`,
-    `Empresa: ${empresa || '—'}`,
-    '',
-    'Mensagem:',
-    mensagem,
-  ].join('\n');
-
-  const html = `<table cellpadding="6" style="font-family:system-ui,sans-serif;font-size:15px">
-<tr><td><strong>Nome</strong></td><td>${escapeHtml(nome)}</td></tr>
-<tr><td><strong>E-mail</strong></td><td>${escapeHtml(email)}</td></tr>
-<tr><td><strong>Telefone</strong></td><td>${escapeHtml(telefone)}</td></tr>
-<tr><td><strong>Empresa</strong></td><td>${escapeHtml(empresa || '—')}</td></tr>
-</table>
-<p style="font-family:system-ui,sans-serif;font-size:15px;white-space:pre-wrap">${escapeHtml(mensagem)}</p>
-<p style="font-family:system-ui,sans-serif;font-size:12px;color:#666">Enviado pelo formulário de gangorraaudiodescricao.com.br/contato</p>`;
-
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: process.env.CONTACT_FROM || DEFAULT_FROM,
-        to: [process.env.CONTACT_TO || DEFAULT_TO],
-        reply_to: email,
-        subject: `Contato pelo site: ${nome}`,
-        text,
-        html,
-      }),
-    });
-
-    if (!response.ok) {
-      const detail = await response.text().catch(() => '');
-      console.error('[contato] Resend recusou o envio:', response.status, detail.slice(0, 300));
-      return respond(req, res, 502, {
-        ok: false,
-        message: 'Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp.',
-      });
-    }
-  } catch (error) {
-    console.error('[contato] Falha de rede ao chamar o Resend:', error);
-    return respond(req, res, 502, {
+  const failure = () =>
+    respond(req, res, 502, {
       ok: false,
       message: 'Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp.',
     });
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: webhookToken, nome, email, telefone, empresa, mensagem, pagina }),
+      redirect: 'follow',
+      signal: AbortSignal.timeout(15000),
+    });
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok || !result || result.ok !== true) {
+      console.error('[contato] Apps Script recusou o lead:', response.status, JSON.stringify(result));
+      return failure();
+    }
+  } catch (error) {
+    console.error('[contato] Falha ao chamar o Apps Script:', error);
+    return failure();
   }
 
   return respond(req, res, 200, {

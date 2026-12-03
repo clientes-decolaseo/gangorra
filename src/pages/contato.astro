@@ -412,7 +412,7 @@ const inputClass =
       button.textContent = 'Enviando…';
 
       try {
-        const data = Object.fromEntries(new FormData(form).entries());
+        const data = { ...Object.fromEntries(new FormData(form).entries()), pagina: location.pathname };
         const response = await fetch(form.action, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

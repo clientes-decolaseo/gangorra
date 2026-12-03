@@ -44,16 +44,17 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 ## Formulário de contato (`/api/contato`)
 
-Função serverless da Vercel (`api/contato.js`) que recebe o formulário de `/contato` e envia por e-mail via [Resend](https://resend.com).
+Função serverless da Vercel (`api/contato.js`) que recebe o formulário de `/contato`, valida e repassa o lead a um Google Apps Script (`docs/apps-script-leads.gs`). O script grava uma linha na planilha **Leads do site — Gangorra Audiodescrição** e avisa por e-mail em contato@gangorraaudiodescricao.com.br (com `reply_to` do cliente).
 
-Variáveis de ambiente (Vercel > Settings > Environment Variables, ambiente Production):
+Variáveis de ambiente (Vercel > Settings > Environment Variables, Production):
 
 | Variável | Obrigatória | Descrição |
 | --- | --- | --- |
-| `RESEND_API_KEY` | sim | Chave da API do Resend |
-| `CONTACT_FROM` | não | Remetente verificado no Resend. Padrão: `Site Gangorra <site@gangorraaudiodescricao.com.br>` |
-| `CONTACT_TO` | não | Destinatário. Padrão: `contato@gangorraaudiodescricao.com.br` |
+| `LEADS_WEBHOOK_URL` | sim | URL `/exec` da implantação do Apps Script |
+| `LEADS_WEBHOOK_TOKEN` | sim | Segredo igual à propriedade `TOKEN` do Apps Script |
 
-Proteções: honeypot (`_gotcha`), tempo mínimo de preenchimento (`_t`, 3 s), limite de 5 envios por IP a cada 10 min (em memória, por instância), checagem de origem e validação no servidor. O `reply_to` do e-mail é o endereço de quem preencheu o formulário.
+A URL do Apps Script fica só no servidor (diferente de chamar o script direto do navegador), então robôs não conseguem gravar na planilha sem passar pela validação e pelo anti-spam.
 
-Sem `RESEND_API_KEY`, o endpoint responde 500 e o formulário orienta a usar o WhatsApp. Sucesso dispara o evento `form_submit_contato` no `dataLayer`.
+Proteções: honeypot (`_gotcha`), tempo mínimo de preenchimento (`_t`, 3 s), limite de 5 envios por IP a cada 10 min (em memória, por instância), checagem de origem, validação no servidor e proteção contra injeção de fórmula na planilha.
+
+Sem as variáveis, o endpoint responde 500 e o formulário orienta a usar o WhatsApp. Sucesso dispara o evento `form_submit_contato` no `dataLayer`.
