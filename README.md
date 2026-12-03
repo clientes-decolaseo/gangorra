@@ -41,3 +41,19 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Formulário de contato (`/api/contato`)
+
+Função serverless da Vercel (`api/contato.js`) que recebe o formulário de `/contato` e envia por e-mail via [Resend](https://resend.com).
+
+Variáveis de ambiente (Vercel > Settings > Environment Variables, ambiente Production):
+
+| Variável | Obrigatória | Descrição |
+| --- | --- | --- |
+| `RESEND_API_KEY` | sim | Chave da API do Resend |
+| `CONTACT_FROM` | não | Remetente verificado no Resend. Padrão: `Site Gangorra <site@gangorraaudiodescricao.com.br>` |
+| `CONTACT_TO` | não | Destinatário. Padrão: `contato@gangorraaudiodescricao.com.br` |
+
+Proteções: honeypot (`_gotcha`), tempo mínimo de preenchimento (`_t`, 3 s), limite de 5 envios por IP a cada 10 min (em memória, por instância), checagem de origem e validação no servidor. O `reply_to` do e-mail é o endereço de quem preencheu o formulário.
+
+Sem `RESEND_API_KEY`, o endpoint responde 500 e o formulário orienta a usar o WhatsApp. Sucesso dispara o evento `form_submit_contato` no `dataLayer`.
