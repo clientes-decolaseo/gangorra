@@ -77,6 +77,8 @@ Esse é um exemplo ilustrativo. O texto de cada pessoa varia, mas a ordem se man
 
 Quer entender como a técnica funciona em outros conteúdos? Leia o guia [Como fazer audiodescrição](/blog/como-fazer-audiodescricao).
 
+Precisa de modelos? Veja [exemplos de autodescrição](/blog/exemplos-de-autodescricao). Quer o passo a passo para o acesso de quem não enxerga? Leia [como fazer autodescrição acessível](/blog/como-fazer-autodescricao).
+
 ## Quando você precisa de audiodescrição profissional
 
 Se audiodescrever resolve quem aparece em cena. Não dá conta do que acontece ao redor.
